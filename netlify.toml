@@ -1,0 +1,33 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/manifest.json"
+  to = "/.netlify/functions/manifest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/manifest"
+  to = "/.netlify/functions/manifest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/lifecycle/installed"
+  to = "/.netlify/functions/lifecycle-installed"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/lifecycle/deleted"
+  to = "/.netlify/functions/lifecycle-deleted"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
