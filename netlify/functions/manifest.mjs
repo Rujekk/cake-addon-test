@@ -1,4 +1,7 @@
 export default async (req) => {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    return new Response("method not allowed", { status: 405 });
+  }
   const host = new URL(req.url).host;
   const manifest = {
     key: "elsanani-clockify-test-2026",
@@ -16,5 +19,5 @@ export default async (req) => {
       { type: "sidebar", label: "Elsanani Test", accessLevel: "ADMINS", path: "/sidebar.html", iconPath: "/icon.png" }
     ]
   };
-  return Response.json(manifest);
+  return Response.json(manifest, { headers: { "Cache-Control": "no-store" } });
 };

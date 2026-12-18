@@ -31,3 +31,16 @@
   to = "/404.html"
   status = 404
   force = true
+
+# publish = "." would otherwise expose repo files; block them explicitly.
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
